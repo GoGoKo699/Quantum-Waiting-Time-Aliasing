@@ -1,0 +1,38 @@
+# From phase-type waiting laws to clock resolution
+
+The selected educational anchor is **Bo Henry Lindqvist, _Phase-type models for competing risks, with emphasis on identifiability issues_**, *Lifetime Data Analysis* **29**, 318–341 (2023). The version of record first appeared online on 8 February 2022. Read §2.1 on the absorption-time model, §3.1 through equation (17) on labelled absorption and the beginning of §3.2 on when two representations describe the same data. [Publisher full text](https://doi.org/10.1007/s10985-022-09547-7)
+
+## Read the time and label together
+
+Imagine watching a system until it first exits. You can record when the exit happened and which of two exits it used without seeing its intermediate states. Lindqvist calls the exit label a *cause*. Here it is the outcome of a monitored qubit jump or the corresponding classical emission. A classical model can enter a fictitious absorbing state on each exit to account for one wait. Its physical post-click reset or state change determines the initial distribution of the next wait.
+
+| Source notation | Project notation and meaning |
+|---|---|
+| Transposed initial distribution $`\mathbf p'`$ | $`\alpha`$, the row distribution of the hidden state immediately after the preceding click or at preparation |
+| Transient block $`\mathbf Q`$ | $`Q`$, the subgenerator that propagates surviving probability between clicks and accounts for loss into both exits |
+| Columns of rate matrix $`\mathbf L`$ | $`r_+,r_-`$, the statewise rates of emitting the two labels |
+| Absorption time and cause | Physical elapsed wait $`t`$ and mark $`\sigma`$, then recorded as $`(J,\sigma)`$ with $`J=\lfloor t/\Delta\rfloor`$ |
+
+The identity $`r_++r_-=-Q\mathbf 1`$ expresses probability conservation if the two exits are included. The row $`\alpha e^{Qt}`$ records where the hidden state can be at time $`t`$ while the click is still outstanding. Its row sum is the probability of no click through time $`t`$. Multiplying by $`r_\sigma`$ gives the density of a click with mark $`\sigma`$ at that time. [Model and conventions](../science/model.md)
+
+## Follow the calculation through one bin
+
+Because the same generator runs in every elapsed-time bin, define the survival transition $`P=e^{Q\Delta}`$ and the within-bin exit column $`v_\sigma=\int_0^\Delta e^{Qu}r_\sigma\,du`$. The observed mass is then
+
+```math
+\Pr(J=j,\sigma)=\alpha P^j v_\sigma.
+```
+
+The two factors have different roles. The powers of $`P`$ propagate all probability still waiting at the start of the bin. The final column integrates every way the specified mark can occur during the bin. This makes it possible to compare models whose probabilities differ between bin boundaries and agree on the resulting complete observed record. [Binned mark law and classical model](../science/model.md)
+
+## Recover the constraint on hidden dynamics
+
+The same histogram can have several hidden representations. The spectral question is which modes every representation must have. Summing the two marked laws gives the survival tail and bounds the Perron eigenvalue of each reachable generator block. Taking the difference keeps the qubit's decaying oscillation. A pole in its generating function forces an eigenvalue of $`P`$. Lifting that eigenvalue back to $`Q`$ leaves an ambiguity by integer multiples of $`2\pi/\Delta`$ in frequency.
+
+Those observations lead to the project-specific steps. The continuous-time sector bound requires sufficiently many states to support the visible frequency at the given damping. A biased cycle realizes the shortest compatible frequency, and a change in its mark probabilities compensates for integrating over a full bin. At half-period resolution a discrete-time model can alternate between two states on the observer's bin clock. At the same resolution a two-state autonomous continuous-time generator has only real eigenvalues and cannot alternate that way. [State-count proof and constructions](../science/exact-state-count.md)
+
+## Decide what a measured histogram can certify
+
+In the half-period example the first three signed bin masses have signs positive, negative, positive. Any two-state continuous-time model has a second-order recurrence with nonnegative eigenvalues. Its first two signs force the third nonpositive, giving a certificate with a positive error margin. For larger state budgets the argument requires fixed-order phase-type closure and a recurrence to connect finite-histogram distance to a limiting waiting law. These tools and the state-count proof go beyond the absorption model in the anchor. [Finite-data analysis](../science/finite-data.md) · [Proof dependencies and attribution](../references/RELATED_WORK.md)
+
+Use the [30-milestone map](MILESTONES.md) to follow the reasoning from the physical reset through the full resolution comparison.

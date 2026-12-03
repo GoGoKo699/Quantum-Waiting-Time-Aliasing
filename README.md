@@ -28,14 +28,14 @@ The converse extracts an oscillatory mode from the marked histogram and constrai
 
 Set the click rate and dephasing rate to one half in inverse time units, and set the precession frequency to $`\pi`$. The exact state count is 20 for bins of width 1 and 2 for bins of width 2. A two-state model with a discrete-time update at each bin boundary reproduces the full width-1 record.
 
-At width 1, the first three differences between the positive- and negative-click probabilities have signs $`+,-,+`$. A two-state continuous-time model cannot produce those signs, regardless of its rates. All three signs survive a signed-bin error of less than 0.0085156 per entry, with the precise bound given in the [finite-data proof](science/finite-data.md). For any fixed state budget below the exact threshold, finitely many bin probabilities have a positive separation from that model class. The explicit three-bin error margin applies to the two-state test.
+At width 1, the first three differences between the positive- and negative-click probabilities have signs $`+,-,+`$. A two-state continuous-time model cannot produce those signs, regardless of its rates. The signs survive signed-bin errors of up to 0.00851 per entry. For any fixed state budget below the exact threshold, finitely many bin probabilities have a positive separation from that model class. The [finite-data proof](science/finite-data.md) gives an explicit two-state error margin and a procedure for testing larger budgets.
 
 ## Read and reproduce
 
 - [Physical model and observation rules](science/model.md)
 - [Exact state count and matching constructions](science/exact-state-count.md)
 - [Finite-data witnesses and detector errors](science/finite-data.md)
-- [Scientific context and attribution](science/related-work.md)
+- [Scientific context and attribution](references/RELATED_WORK.md)
 - [Verification commands and scope](verification/README.md)
 - [Phase-type bridge](learning/PHASE_TYPE_BRIDGE.md) and [30 project milestones](learning/MILESTONES.md)
 
@@ -43,5 +43,7 @@ At width 1, the first three differences between the positive- and negative-click
 python -m pip install -r verification/requirements.txt
 python verification/verify.py --self-test
 ```
+
+## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

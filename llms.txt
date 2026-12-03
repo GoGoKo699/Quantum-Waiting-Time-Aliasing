@@ -1,0 +1,26 @@
+# Quantum Waiting-Time Aliasing
+
+The target is the joint law of a click sign and the integer bin of the elapsed
+waiting time between successive clicks. The classical comparison class is a
+time-homogeneous continuous-time Markov model with finitely many hidden states.
+
+- README.md states the result, the 20-to-2 example, and the reader routes.
+- science/model.md defines the Lindblad instrument, marked waiting density,
+  binned record and exact reproduction task.
+- science/exact-state-count.md gives the lower bound, the optimal classical
+  cycle, the zero-alias cases and the discrete-time comparison.
+- science/finite-data.md gives the explicit three-bin witness, fixed-order
+  robustness and the scope of detector-error claims.
+- references/RELATED_WORK.md and references/references.bib cover phase-type
+  theory, Markov embeddability, quantum stochastic simulation, and counting
+  processes.
+- verification/README.md states the verification commands and their limits.
+- learning/PHASE_TYPE_BRIDGE.md introduces the external educational anchor
+  and derives the mathematical bridge to the project.
+- learning/MILESTONES.md lists the 30 steps in the project's learning route.
+
+Each interval is binned directly. Differences of rounded absolute timestamps
+are a different observation rule. Coarse resolution acts through the alias of
+the oscillatory mode. The two-state sign witness yields an explicit margin.
+For higher state budgets, consult the finite-data proof for the distinction
+between a positive separation and an efficient quantitative certificate.
