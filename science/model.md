@@ -37,10 +37,10 @@ Integrating the density over a bin gives
 
 ```math
 p_j^++p_j^-=(1-\mu)\mu^j,\qquad
-s_j=k\,\operatorname{Re}(I_\omega\nu^j).
+s_j=k\,\mathrm{Re}(I_\omega\nu^j).
 ```
 
-The alias frequency used below is $\Omega=\operatorname{dist}(\omega,(2\pi/\Delta)\mathbb Z)$. Choose a signed principal alias $\widetilde\omega$ congruent to $\omega$ modulo $2\pi/\Delta$, with $|\widetilde\omega|=\Omega$. Either sign at a Nyquist alias gives the same conclusions. The attenuation and phase in $I_\omega$ depend on the original continuous frequency, including its winding within a bin.
+The alias frequency used below is $\Omega=\mathrm{dist}(\omega,(2\pi/\Delta)\mathbb Z)$. Choose a signed principal alias $\widetilde\omega$ congruent to $\omega$ modulo $2\pi/\Delta$, with $|\widetilde\omega|=\Omega$. Either sign at a Nyquist alias gives the same conclusions. The attenuation and phase in $I_\omega$ depend on the original continuous frequency, including its winding within a bin.
 
 ## Autonomous classical simulator
 

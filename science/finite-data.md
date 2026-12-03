@@ -30,7 +30,7 @@ To estimate $s_j$, score an interval as its sign if it lands in bin j, and zero 
 
 Fix ideal parameters, and let n be a positive integer strictly below the exact threshold. No lower bounds on mark rates and no upper bounds on transition rates are assumed. The first $d=n+3$ bins, including the two mark probabilities in each, have positive distance in the maximum norm from the class of n-state continuous-time Markov models. The constant here depends on n and the qubit parameters.
 
-First, consider the plus-conditioned waiting-time law of any classical source for which plus eventually occurs with positive probability in the interval. Let h be the vector of probabilities of eventually exiting with a plus mark. On states with $h_i>0$, diagonal similarity by $\operatorname{diag}(h)$ gives the killed generator conditioned on exiting with the plus mark, with initial row proportional to $(\alpha_i h_i)_i$. To verify the construction, restrict Q to the positive-h states. Then $Qh=-r_+$ there, so the conditioned generator has row sums $-(r_+)_i/h_i$ and gives density $\alpha e^{Qt}r_+/\Pr(+)$, the proper conditional law. Thus it is a phase-type distribution, an absorption-time law with at most n transient states.
+First, consider the plus-conditioned waiting-time law of any classical source for which plus eventually occurs with positive probability in the interval. Let h be the vector of probabilities of eventually exiting with a plus mark. On states with $h_i>0$, diagonal similarity by $\mathrm{diag}(h)$ gives the killed generator conditioned on exiting with the plus mark, with initial row proportional to $(\alpha_i h_i)_i$. To verify the construction, restrict Q to the positive-h states. Then $Qh=-r_+$ there, so the conditioned generator has row sums $-(r_+)_i/h_i$ and gives density $\alpha e^{Qt}r_+/\Pr(+)$, the proper conditional law. Thus it is a phase-type distribution, an absorption-time law with at most n transient states.
 
 This conditioned target alone excludes n states. Its bin sequence is proportional to $p_j^+$ and has a nonvanishing oscillatory mode $\nu$ when $\Omega>0$. Its tail is bounded by a constant times $\mu^j$ because $\Pr(J\ge j,+)\le\Pr(J\ge j)=\mu^j$. The reachable-block survival argument in the [exact proof](exact-state-count.md#lower-bound-from-the-observed-modes) uses only this upper bound and still yields $s(B)\le-k$. It then excludes n by the same sector. At $\Omega=0$ and $\delta>0$, the conditional sequence has two distinct real modes, which rules out the sole subthreshold budget, one state. These arguments also hold with an atom at time zero in the phase-type model. One may drop bin zero and apply the same argument to the positive-time transient component.
 
@@ -48,7 +48,7 @@ The sampled eigenvalues of any n-state killed generator belong to the following 
 \left\{e^{-a+i\theta}:|\theta|\le\pi,\ a\ge|\theta|\tan(\pi/n)\right\}.
 ```
 
-This follows by applying the Perron shift in each irreducible block and using $s(B)\le0$. For one or two states take $\mathcal S_n=[0,1]$. If the oscillatory target mode $\nu$ lies outside $\mathcal S_n$, put $d_\nu=\operatorname{dist}(\nu,\mathcal S_n)>0$. Let $\chi$ be the characteristic polynomial of the competitor's sampled matrix P. Each root has modulus at most one, so the sum of the absolute coefficients of $\chi$ is at most $2^n$, and $|\chi(\nu)|\ge d_\nu^n$.
+This follows by applying the Perron shift in each irreducible block and using $s(B)\le0$. For one or two states take $\mathcal S_n=[0,1]$. If the oscillatory target mode $\nu$ lies outside $\mathcal S_n$, put $d_\nu=\mathrm{dist}(\nu,\mathcal S_n)>0$. Let $\chi$ be the characteristic polynomial of the competitor's sampled matrix P. Each root has modulus at most one, so the sum of the absolute coefficients of $\chi$ is at most $2^n$, and $|\chi(\nu)|\ge d_\nu^n$.
 
 At Nyquist write $s_j=b\nu^j$ with b real. The signed record satisfies a lower margin on the first $n+1$ bins.
 
@@ -56,12 +56,12 @@ At Nyquist write $s_j=b\nu^j$ with b real. The signed record satisfies a lower m
 \max_{0\le j\le n}|s_j-a_j|\ge |b|(d_\nu/2)^n.
 ```
 
-The null sequence is annihilated by $\chi$ in the shift operator. Applying this recurrence to the target gives residual $b\chi(\nu)$ at the first entry. For nonreal $\nu$, write $s_j=2\operatorname{Re}(B\nu^j)$ with $B=k I_\omega/2$. Apply the same recurrence at the first two entries. With $V=B\chi(\nu)$, the residuals are $2\operatorname{Re}(V)$ and $2\operatorname{Re}(\nu V)$. Solving these two real linear equations for V gives $|\operatorname{Im}(\nu)V|\le|\nu|\,|\operatorname{Re}(V)|+|\operatorname{Re}(\nu V)|$. Consequently
+The null sequence is annihilated by $\chi$ in the shift operator. Applying this recurrence to the target gives residual $b\chi(\nu)$ at the first entry. For nonreal $\nu$, write $s_j=2\mathrm{Re}(B\nu^j)$ with $B=k I_\omega/2$. Apply the same recurrence at the first two entries. With $V=B\chi(\nu)$, the residuals are $2\mathrm{Re}(V)$ and $2\mathrm{Re}(\nu V)$. Solving these two real linear equations for V gives $|\mathrm{Im}(\nu)V|\le|\nu|\,|\mathrm{Re}(V)|+|\mathrm{Re}(\nu V)|$. Consequently
 
 ```math
 \max_{0\le j\le n+1}|s_j-a_j|
 \ \ge\
-\frac{2|\operatorname{Im}\nu|\,|B|}{1+|\nu|}(d_\nu/2)^n.
+\frac{2|\mathrm{Im}\nu|\,|B|}{1+|\nu|}(d_\nu/2)^n.
 ```
 
 For the $k=\delta=1/2$ example, this spectral margin is positive through n=10. Retuning only the click rate to $k=0.01$ retains the exact threshold 20 and makes this criterion positive through n=19. The spectral margins can be small even when positive.
@@ -87,7 +87,7 @@ At the first infeasible L the compact fit set has strictly positive distance fro
 
 ### Mark and reset errors
 
-An independent probability f of flipping the recorded sign multiplies the signed record by $1-2f$. A fixed postclick state with transverse Bloch component $\zeta=\operatorname{Tr}(X\rho)+i\operatorname{Tr}(Y\rho)$ further multiplies the complex harmonic by $\zeta$. The total Poisson rate remains k provided the effects of the monitored jumps still sum to kI. With a nonreal sampled mode, any nonzero combined contrast preserves the exact state count. At a real sampled mode the oscillatory term is observable precisely when $\operatorname{Re}[(1-2f)\zeta I_\omega]\ne0$. If that expression vanishes, the bin marks are balanced and a one-state model generates the record. At $\delta=\Omega=0$ a single state always suffices. The cycle adjusts its mark rule by the same contrast and phase and remains valid since $|\zeta|\le1$.
+An independent probability f of flipping the recorded sign multiplies the signed record by $1-2f$. A fixed postclick state with transverse Bloch component $\zeta=\mathrm{Tr}(X\rho)+i\mathrm{Tr}(Y\rho)$ further multiplies the complex harmonic by $\zeta$. The total Poisson rate remains k provided the effects of the monitored jumps still sum to kI. With a nonreal sampled mode, any nonzero combined contrast preserves the exact state count. At a real sampled mode the oscillatory term is observable precisely when $\mathrm{Re}[(1-2f)\zeta I_\omega]\ne0$. If that expression vanishes, the bin marks are balanced and a one-state model generates the record. At $\delta=\Omega=0$ a single state always suffices. The cycle adjusts its mark rule by the same contrast and phase and remains valid since $|\zeta|\le1$.
 
 More generally, if each reset state conditioned on the history has trace distance at most e from $|+\rangle\langle+|$ and the between-click dynamics is unchanged, data processing bounds the next marked-bin total variation error by e. Each signed score consequently changes its predictive mean by at most $2e$. This estimate holds without exact renewal for the imperfect source.
 
@@ -107,7 +107,7 @@ This bound requires a perturbation of measured elapsed times and preserves event
 Let p be the probability of retaining each click, independent of its time and sign, with $0<p\le1$. A missed click still resets the qubit. The rate of total recorded clicks is $q=pk$ and missed resets occur at rate $u=(1-p)k$. A recorded gap accumulates a geometric number of physical gaps. Conditional on no retained click before t, the time since the last missed reset either equals t with probability $e^{-ut}$ or has age density $u e^{-ux}$ for $0<x<t$. It follows that the recorded signed density is
 
 ```math
-q e^{-qt}\operatorname{Re}\left[
+q e^{-qt}\mathrm{Re}\left[
 \frac{u}{\delta+u-i\omega}
 +\frac{\delta-i\omega}{\delta+u-i\omega}\,
 e^{(-\delta-u+i\omega)t}

@@ -17,13 +17,13 @@ n_*=
 \end{cases}
 ```
 
-Here $\Omega=\operatorname{dist}(\omega,(2\pi/\Delta)\mathbb Z)$. With positive $\delta$ and $\Omega$, the lower bound is equivalent to $\Omega\le\delta\cot(\pi/n)$ and $n\ge3$. State count is an exact reproduction criterion. Approximate tests with finite data are treated [separately](finite-data.md).
+Here $\Omega=\mathrm{dist}(\omega,(2\pi/\Delta)\mathbb Z)$. With positive $\delta$ and $\Omega$, the lower bound is equivalent to $\Omega\le\delta\cot(\pi/n)$ and $n\ge3$. State count is an exact reproduction criterion. Approximate tests with finite data are treated [separately](finite-data.md).
 
 ## Lower bound from the observed modes
 
 Use the row convention of the [classical model](model.md). Suppose a finite hidden model matches the first interval. Remove any state unreachable from $\alpha$ along no-record paths. Every diagonal irreducible block B of the remaining killed generator Q has Perron spectral bound $s(B)\le-k$. Indeed, there is positive mass in that block at some bin boundary before a click. Restrict subsequent paths to B. If $v>0$ is the Perron right eigenvector of B, then $\mathbf1\ge c v$ for some $c>0$, so the survival within B starting at any of its states is bounded below by a positive constant times $e^{s(B)t}$. The exact sampled survival $\alpha e^{Qj\Delta}\mathbf1=e^{-kj\Delta}$ disallows $s(B)>-k$. This argument uses positivity and permits both reducible generators and state-dependent click rates.
 
-The signed bin generating function of a classical model is $\alpha(I-zP)^{-1}(v_+-v_-)$ with $P=e^{Q\Delta}$. A pole at $z=1/\nu$ forces $\nu$ to be an eigenvalue of P. For the target, the signed sequence is $k\operatorname{Re}(I_\omega\nu^j)$, where $I_\omega=(1-\nu)/(k+\delta-i\omega)$. For nonreal $\nu$, both conjugate modes are present since $I_\omega\ne0$. At a real sampled mode, $\operatorname{Re}(I_\omega)>0$ since $1-\nu>0$ and $k+\delta>0$. This includes the Nyquist case $\nu<0$, where the two conjugate modes merge into one negative mode and retain a positive real coefficient.
+The signed bin generating function of a classical model is $\alpha(I-zP)^{-1}(v_+-v_-)$ with $P=e^{Q\Delta}$. A pole at $z=1/\nu$ forces $\nu$ to be an eigenvalue of P. For the target, the signed sequence is $k\mathrm{Re}(I_\omega\nu^j)$, where $I_\omega=(1-\nu)/(k+\delta-i\omega)$. For nonreal $\nu$, both conjugate modes are present since $I_\omega\ne0$. At a real sampled mode, $\mathrm{Re}(I_\omega)>0$ since $1-\nu>0$ and $k+\delta>0$. This includes the Nyquist case $\nu<0$, where the two conjugate modes merge into one negative mode and retain a positive real coefficient.
 
 By spectral mapping, some reachable block B of Q has an eigenvalue
 
@@ -32,7 +32,7 @@ By spectral mapping, some reachable block B of Q has an eigenvalue
 \omega'=\omega+\frac{2\pi\ell}{\Delta},\quad \ell\in\mathbb Z.
 ```
 
-For $\Omega>0$, the eigenvalue is nonreal, even when its sampled image is negative real. Let m be the size of B and $D=\operatorname{diag}(v)$ with $v$ the positive Perron vector of this block. Then $G=D^{-1}(B-s(B)I)D$ has nonnegative off-diagonal entries and row sums zero. A one- or two-state real generator has only real eigenvalues. For $m\ge3$, Runnenberg's generator sector bounds the imaginary part of the shifted eigenvalue by $(s(B)-\operatorname{Re}\lambda)\cot(\pi/m)$. The combination with survival gives [Davies, Theorem 9](https://doi.org/10.1214/EJP.v15-733).
+For $\Omega>0$, the eigenvalue is nonreal, even when its sampled image is negative real. Let m be the size of B and $D=\mathrm{diag}(v)$ with $v$ the positive Perron vector of this block. Then $G=D^{-1}(B-s(B)I)D$ has nonnegative off-diagonal entries and row sums zero. A one- or two-state real generator has only real eigenvalues. For $m\ge3$, Runnenberg's generator sector bounds the imaginary part of the shifted eigenvalue by $(s(B)-\mathrm{Re}\lambda)\cot(\pi/m)$. The combination with survival gives [Davies, Theorem 9](https://doi.org/10.1214/EJP.v15-733).
 
 ```math
 \Omega \le |\omega'|
@@ -51,7 +51,7 @@ a+b=\frac{\delta}{1-\cos\theta},\qquad
 a-b=\frac{\widetilde\omega}{\sin\theta}.
 ```
 
-The sector inequality gives $a,b\ge0$. The complex function $u(j)=e^{i\theta j}$ evolves under the generator with eigenvalue $-\delta+i\widetilde\omega$. The process starts at site zero. At a rate-k click, it emits a sign of mean $\operatorname{Re}[c\,u(j)]$ at its then-current site, then resets to site zero. Use
+The sector inequality gives $a,b\ge0$. The complex function $u(j)=e^{i\theta j}$ evolves under the generator with eigenvalue $-\delta+i\widetilde\omega$. The process starts at site zero. At a rate-k click, it emits a sign of mean $\mathrm{Re}[c\,u(j)]$ at its then-current site, then resets to site zero. Use
 
 ```math
 c=\frac{k+\delta-i\widetilde\omega}{k+\delta-i\omega}.
@@ -60,19 +60,19 @@ c=\frac{k+\delta-i\widetilde\omega}{k+\delta-i\omega}.
 This is a valid sign rule since $|c|\le1$. Its signed bin mass equals
 
 ```math
-k\,\operatorname{Re}\!\left[
+k\,\mathrm{Re}\!\left[
 c \frac{1-e^{(-A+i\widetilde\omega)\Delta}}{A-i\widetilde\omega}
 e^{(-A+i\widetilde\omega)j\Delta}\right]
-= k\operatorname{Re}(I_\omega\nu^j).
+= k\mathrm{Re}(I_\omega\nu^j).
 ```
 
 An alias preserves the sampled oscillation, while c compensates for the change in integration within each bin. The total waiting distribution is exponential with rate k, so the two signed probabilities are fixed by their sum and difference. The reset makes the entire output record a sequence of independent pairs with this law.
 
-For $\Omega=0$ and $\delta>0$, use two states with symmetric switching rate $\delta/2$, eigenfunction $(1,-1)$ and the same mark rule with $\widetilde\omega=0$. For $\Omega=\delta=0$, use one state with constant sign mean $\operatorname{Re}(c)$. The proof also applies to unbinned gaps by comparing their Laplace transforms and matching the actual frequency without a mark correction. In that case the state threshold uses $|\omega|$ in place of $\Omega$.
+For $\Omega=0$ and $\delta>0$, use two states with symmetric switching rate $\delta/2$, eigenfunction $(1,-1)$ and the same mark rule with $\widetilde\omega=0$. For $\Omega=\delta=0$, use one state with constant sign mean $\mathrm{Re}(c)$. The proof also applies to unbinned gaps by comparing their Laplace transforms and matching the actual frequency without a mark correction. In that case the state threshold uses $|\omega|$ in place of $\Omega$.
 
 ## The same binned law with a discrete update
 
-Let the sampled phase be $e^{i\omega\Delta}=e^{2\pi i\ell/m}$ with integers $\ell,m$ relatively prime and $m\ge2$. A discrete source that advances on the bin grid uses m states. At each step it exits with probability $1-\mu$. Conditional on continuation, it rotates by $\ell$ modulo m with probability $e^{-\delta\Delta}$ and jumps to a uniformly drawn site otherwise. With $u(j)=e^{2\pi i j/m}$, the one-step continuation kernel sends u to $e^{-\delta\Delta+i\omega\Delta}u$. At exit its sign mean is $\operatorname{Re}(C u)$, where $C=k I_\omega/(1-\mu)$. Since
+Let the sampled phase be $e^{i\omega\Delta}=e^{2\pi i\ell/m}$ with integers $\ell,m$ relatively prime and $m\ge2$. A discrete source that advances on the bin grid uses m states. At each step it exits with probability $1-\mu$. Conditional on continuation, it rotates by $\ell$ modulo m with probability $e^{-\delta\Delta}$ and jumps to a uniformly drawn site otherwise. With $u(j)=e^{2\pi i j/m}$, the one-step continuation kernel sends u to $e^{-\delta\Delta+i\omega\Delta}u$. At exit its sign mean is $\mathrm{Re}(C u)$, where $C=k I_\omega/(1-\mu)$. Since
 
 ```math
 |C|\le \frac{\int_0^\Delta k e^{-kt}\,dt}{1-\mu}=1,
