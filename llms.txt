@@ -11,6 +11,8 @@ time-homogeneous continuous-time Markov model with finitely many hidden states.
   cycle, the zero-alias cases and the discrete-time comparison.
 - science/finite-data.md gives the explicit three-bin witness, fixed-order
   robustness and the scope of detector-error claims.
+- science/fluorescence-sister.md explains the linked result for unmarked
+  fluorescence and the between-bin sine term in its four-state realization.
 - references/RELATED_WORK.md and references/references.bib cover phase-type
   theory, Markov embeddability, quantum stochastic simulation, and counting
   processes.

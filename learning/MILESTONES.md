@@ -83,8 +83,8 @@ Read Bo Henry Lindqvist’s [phase-type bridge](PHASE_TYPE_BRIDGE.md) alongside 
 **Central question.** What can a sequence of probabilities reveal about an unseen matrix?  
 **Understanding target.** Relate a scalar sequence $`\alpha P^j v`$ to its rational generating function and to the linear recurrence given by the characteristic polynomial of $`P`$.  
 **Prerequisites.** M09.  
-**Conceptual connection.** Observed poles force matrix modes, while a mode whose contribution cancels may be absent from the observable.  
-**Sources.** [Spectral argument](../science/exact-state-count.md) · [Finite-data recurrence](../science/finite-data.md)
+**Conceptual connection.** Observed poles force matrix modes. A contribution that vanishes at all bin boundaries can still change the continuous-time density, as the fluorescence sister’s damped sine demonstrates.\
+**Sources.** [Spectral argument](../science/exact-state-count.md) · [Finite-data recurrence](../science/finite-data.md) · [Fluorescence sister](../science/fluorescence-sister.md)
 
 ### M11 The ambiguity in frequency
 
@@ -173,8 +173,8 @@ Read Bo Henry Lindqvist’s [phase-type bridge](PHASE_TYPE_BRIDGE.md) alongside 
 **Central question.** At full-period binning, when is one state enough?  
 **Understanding target.** Explain why a remaining decaying contrast requires two real modes when $`\delta>0`$ and how a symmetric two-state switch supplies them. Recover the constant mark bias when $`\delta=0`$.  
 **Prerequisites.** M09, M13, M14, M19, M20.  
-**Conceptual connection.** Binning can erase the relative phase advance while retaining its damped envelope. The envelope still carries memory.  
-**Sources.** [Zero-alias cases](../science/exact-state-count.md)
+**Conceptual connection.** Binning can erase the relative phase advance while retaining its damped envelope. Compare the two real marked modes here with the fluorescence sister’s unmarked survival. The derivative of its real interpolation determines whether the Coxian construction is available.\
+**Sources.** [Zero-alias cases](../science/exact-state-count.md) · [Coxian bridge and comparison](PHASE_TYPE_BRIDGE.md#from-a-real-sampled-mode-to-a-waiting-density)
 
 ### M22 A nonzero alias without dephasing
 
@@ -227,10 +227,10 @@ Read Bo Henry Lindqvist’s [phase-type bridge](PHASE_TYPE_BRIDGE.md) alongside 
 ### M28 Compare the predictions that can be checked
 
 **Central question.** Which parts of the result can be reproduced with direct numerical checks?  
-**Understanding target.** Compare analytically integrated qubit masses and propagated classical masses. Include half-period, full-period and nonprincipal-frequency cases when exercising the formula.  
+**Understanding target.** Compare analytically integrated qubit masses and propagated classical masses. Include half-period, full-period and nonprincipal-frequency cases when exercising the formula. Use the sister verifier to reproduce the two-state and four-state fluorescence models at full-period binning.\
 **Prerequisites.** M13, M19–M25.  
 **Conceptual connection.** Numerical agreement checks a construction and its parameter conventions. The lower bound relies on the proof quantifying over hidden generators.  
-**Sources.** [Verification commands](../verification/README.md) · [Theorem](../science/exact-state-count.md)
+**Sources.** [Verification commands](../verification/README.md) · [Theorem](../science/exact-state-count.md) · [Full-period fluorescence examples](https://github.com/GoGoKo699/Quantum-Fluorescence-Markov-Cost/blob/main/verification/verify_full_period.py)
 
 ### M29 Read the scope of the experiment
 
