@@ -16,8 +16,8 @@ For $`g>0`$ both decay modes are observed. A two-stage Coxian realizes this inte
 | --- | ---: |
 | $`g=0`$ | 1 |
 | $`g>0`$ and $`b^2\ge Cg`$ | 2 |
-| $`b^2<Cg`$ and $`b/m\le g/\sqrt{3}`$ | 3 |
-| $`b^2<Cg`$ and $`b/m>g/\sqrt{3}`$ | 4 |
+| $`b^2 \lt Cg`$ and $`b/m\le g/\sqrt{3}`$ | 3 |
+| $`b^2 \lt Cg`$ and $`b/m>g/\sqrt{3}`$ | 4 |
 
 At $`\gamma/2=1`$, the one-period examples have $`A=1/2`$ and $`C=5/4`$.
 
