@@ -24,6 +24,10 @@ The minimum number of hidden states in an autonomous continuous-time Markov mode
 
 The converse extracts an oscillatory mode from the marked histogram and constrains its frequency using the spectrum of a continuous-time Markov generator. A biased cycle achieves the bound. Its click probabilities compensate for the different within-bin phase of the aliased oscillation.
 
+## Sister result on fluorescence gaps
+
+A driven emitter’s unmarked arrival gaps retain the oscillation. Binning over complete periods gives exact classical counts from one to four states. When the two-real-mode interpolation has a negative density at zero, a damped sine can restore a valid waiting law while vanishing at all bin boundaries. [Quantum Fluorescence Markov Cost](https://github.com/GoGoKo699/Quantum-Fluorescence-Markov-Cost) · [Compare the records and reproduce the two examples](science/fluorescence-sister.md)
+
 ## What a finite record can show
 
 Set the click rate and dephasing rate to one half in inverse time units, and set the precession frequency to $`\pi`$. The exact state count is 20 for bins of width 1 and 2 for bins of width 2. A two-state model with a discrete-time update at each bin boundary reproduces the full width-1 record.

@@ -31,6 +31,12 @@ The same histogram can have several hidden representations. The spectral questio
 
 Those observations lead to the project-specific steps. The continuous-time sector bound requires sufficiently many states to support the visible frequency at the given damping. A biased cycle realizes the shortest compatible frequency, and a change in its mark probabilities compensates for integrating over a full bin. At half-period resolution a discrete-time model can alternate between two states on the observer's bin clock. At the same resolution a two-state autonomous continuous-time generator has only real eigenvalues and cannot alternate that way. [State-count proof and constructions](../science/exact-state-count.md)
 
+## From a real sampled mode to a waiting density
+
+For the fluorescence sister problem, read Lindqvist §§2.1–2.3.1 on the absorption-time model, its equivalent representations and the two-stage Coxian chain in Figure 1. A two-stage Coxian chain starts in its first stage, which can emit an arrival or take a silent transition to the second stage. In an autonomous simulator, both routes can reset the hidden state at the arrival. [Lindqvist, publisher full text](https://doi.org/10.1007/s10985-022-09547-7)
+
+The sampled survival of the emitter determines the mass in each unmarked gap bin by differencing consecutive samples. At full-period resolution one can fit two real exponentials to those samples. Take the negative derivative of that fit at zero to test the implied initial exit rate. One fluorescence example gives a valid Coxian rate of $`1/14`$. Another gives $`-1/4`$ and requires a different continuous-time interpolation. Trace how an oscillatory term can leave the sampled survival unchanged and yield an admissible four-state absorption model. [Sister comparison](../science/fluorescence-sister.md)
+
 ## Decide what a measured histogram can certify
 
 In the half-period example the first three signed bin masses have signs positive, negative, positive. Any two-state continuous-time model has a second-order recurrence with nonnegative eigenvalues. Its first two signs force the third nonpositive, giving a certificate with a positive error margin. For larger state budgets the argument requires fixed-order phase-type closure and a recurrence to connect finite-histogram distance to a limiting waiting law. These tools and the state-count proof go beyond the absorption model in the anchor. [Finite-data analysis](../science/finite-data.md) · [Proof dependencies and attribution](../references/RELATED_WORK.md)

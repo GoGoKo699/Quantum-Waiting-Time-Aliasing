@@ -16,6 +16,10 @@ Elliott and Gu study memory efficiency for continuous-time renewal simulation us
 
 Olamaei and coauthors bound classical first-tick fluctuations under memory constraints and search for quantum advantages in tick regularity. The unsigned total-click process here remains exactly Poisson. The witness instead uses correlation between a click's mark and its preceding interval. [Olamaei et al. 2026, preprint](https://arxiv.org/abs/2608.26240).
 
+## The fluorescence sister problem
+
+The unmarked fluorescence gap carries the dynamical signal through the survival law itself. Full-period samples can have two real modes even when their real exponential interpolation has a negative density near the origin. The fluorescence analysis gives the exact autonomous state count in this case by permitting an oscillatory survival term that vanishes on the sample grid. Lindqvist’s absorption and Coxian representations give the phase-type starting point for the two-state branch. [Sister comparison](../science/fluorescence-sister.md) · [Fluorescence proof](https://github.com/GoGoKo699/Quantum-Fluorescence-Markov-Cost/blob/main/science/full-period-bins.md) · [Lindqvist 2023, §§2.1–2.3.1](https://doi.org/10.1007/s10985-022-09547-7).
+
 ## Finite-data certificate
 
 Stochastic matrix embedding asks whether a known matrix is the exponential of a Markov generator. Substochastic roots play a related role in the finite-bin certificate, where the sampled hidden matrix itself is unknown. The proof combines nested polynomial relaxations on scalar marked histograms with Poissonization and closure of fixed-order phase-type laws. The resulting termination statement concerns infeasible budgets at fixed parameters. It provides neither an efficient algorithm for the general embedding problem nor uniform sample complexity as the parameters approach an indistinguishable case. [Davies 2010](https://doi.org/10.1214/EJP.v15-733) · [O’Cinneide 1993](https://doi.org/10.1080/15326349308807279).
