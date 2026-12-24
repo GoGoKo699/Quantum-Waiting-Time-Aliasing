@@ -31,6 +31,23 @@ The same histogram can have several hidden representations. The spectral questio
 
 Those observations lead to the project-specific steps. The continuous-time sector bound requires sufficiently many states to support the visible frequency at the given damping. A biased cycle realizes the shortest compatible frequency, and a change in its mark probabilities compensates for integrating over a full bin. At half-period resolution a discrete-time model can alternate between two states on the observer's bin clock. At the same resolution a two-state autonomous continuous-time generator has only real eigenvalues and cannot alternate that way. [State-count proof and constructions](../science/exact-state-count.md)
 
+## Turn window counts into an absorption time
+
+Read Lindqvist §3.1, especially the subdensity in equation (17), a second time. An exit now means the **first rejected click**. Imagine that every minus rejects a run and every plus survives independently with probability $`z`$. The recorder acts after the click and has no influence on the source. A surviving plus can move the hidden state, so the rate *column* for its sign is insufficient. Use the entire transition matrix $`R_+`$, including the destination.
+
+Restoring accepted transitions to the silent block gives
+
+```math
+\begin{aligned}
+H_z&=Q+zR_+,\\
+-H_z\mathbf1&=r_-+(1-z)r_+.
+\end{aligned}
+```
+
+The second line lists the total exit rate at each state. When absorption is certain this is exactly the transient-block calculation from §2.1, now for a different observable. Even if a competitor can escape rejection forever, the same row sum $`\alpha e^{H_z t}\mathbf1`$ gives survival. Conditional on a given pair of counts, the probability of surviving is zero if a minus occurred and otherwise $`z^{N_+}`$. This translates clock data to a family of absorption problems for one common source.
+
+Try two checks. At zero weight only silence survives and the qubit reveals just its Poisson rate. At small positive weights its real decay rate changes. All these rates must be roots of a single characteristic polynomial in decay and weight. Follow the [factor argument](../science/clock-windows.md#how-one-real-pole-forces-the-other-roots) to see how that condition forces a complex pair even when a full period fits inside every clock window. Then use [finite count tests](../science/clock-tests.md) to see why independently fitting each weight loses the state-count guarantee. These steps are specific to the detector problem.
+
 ## From a real sampled mode to a waiting density
 
 For the fluorescence sister problem, read Lindqvist §§2.1–2.3.1 on the absorption-time model, its equivalent representations and the two-stage Coxian chain in Figure 1. A two-stage Coxian chain starts in its first stage, which can emit an arrival or take a silent transition to the second stage. In an autonomous simulator, both routes can reset the hidden state at the arrival. [Lindqvist, publisher full text](https://doi.org/10.1007/s10985-022-09547-7)

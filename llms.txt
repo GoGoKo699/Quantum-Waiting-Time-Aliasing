@@ -1,28 +1,34 @@
 # Quantum Waiting-Time Aliasing
 
-The target is the joint law of a click sign and the integer bin of the elapsed
-waiting time between successive clicks. The classical comparison class is a
-time-homogeneous continuous-time Markov model with finitely many hidden states.
+One precessing reset qubit produces marked Poisson clicks. The classical
+competitor is a finite-state autonomous continuous-time Markov arrival
+process with arbitrary hidden transitions and marked rates. The two
+observation rules below use the same source and simulator class.
 
-- README.md states the result, the 20-to-2 example, and the reader routes.
-- science/model.md defines the Lindblad instrument, marked waiting density,
-  binned record and exact reproduction task.
-- science/exact-state-count.md gives the lower bound, the optimal classical
-  cycle, the zero-alias cases and the discrete-time comparison.
-- science/finite-data.md gives the explicit three-bin witness, fixed-order
-  robustness and the scope of detector-error claims.
-- science/fluorescence-sister.md explains the linked result for unmarked
-  fluorescence and the between-bin sine term in its four-state realization.
-- references/RELATED_WORK.md and references/references.bib cover phase-type
-  theory, Markov embeddability, quantum stochastic simulation, and counting
-  processes.
-- verification/README.md states the verification commands and their limits.
-- learning/PHASE_TYPE_BRIDGE.md introduces the external educational anchor
-  and derives the mathematical bridge to the project.
-- learning/MILESTONES.md lists the 30 steps in the project's learning route.
+- README.md compares the two records at widths 1 and 2.
+- science/model.md defines the physical instrument, marked waiting density,
+  preparation and admissible classical dynamics.
+- science/exact-state-count.md treats the sign and rounded-down duration
+  of every completed gap. Use the principal alias frequency. This page
+  gives the biased cycle, the zero-alias limits and the discrete comparison.
+- science/finite-data.md gives witnesses and detector-error results for
+  elapsed gaps, including the three-bin two-state exclusion.
+- science/clock-windows.md treats unordered counts of both signs in each
+  fixed laboratory window. Use the physical frequency for every width.
+  The proof varies a counting weight to force a polynomial factor.
+- science/clock-tests.md gives finite positive separation and a terminating
+  margin certificate under unbounded rates. Keep the same autonomous
+  model and initialization across settings. There is no efficiency bound.
+- science/fluorescence-sister.md explains the distinct unmarked emitter
+  model and the sine term in its four-state full-period gap construction.
+- references/RELATED_WORK.md and references/references.bib give attribution
+  for positive realizations, generator sectors and counting statistics.
+- verification/README.md explains the independent elapsed-gap and clock
+  checks, their expected outputs and numerical scope.
+- learning/PHASE_TYPE_BRIDGE.md connects labelled absorption to the two
+  detector rules. learning/MILESTONES.md lists 30 learning milestones.
 
-Each interval is binned directly. Differences of rounded absolute timestamps
-are a different observation rule. Coarse resolution acts through the alias of
-the oscillatory mode. The two-state sign witness yields an explicit margin.
-For higher state budgets, consult the finite-data proof for the distinction
-between a positive separation and an efficient quantitative certificate.
+The clock proof needs sign multiplicities from a common preparation,
+with several observation lengths. Window counts discard event order
+within a window. Rounding each interval restarts the timer at each
+event. Neither operation implies the other.
