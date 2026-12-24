@@ -1,12 +1,18 @@
 # Related work
 
-[Overview](../README.md) · [Model](../science/model.md) · [Exact state count](../science/exact-state-count.md) · [Finite data](../science/finite-data.md) · [Bibliography](references.bib)
+[Overview](../README.md) · [Model](../science/model.md) · [Elapsed gaps](../science/exact-state-count.md) · [Clock counts](../science/clock-windows.md) · [Finite data](../science/finite-data.md) · [Bibliography](references.bib)
 
 ## Spectral constraints on Markov models
 
 The classical converse uses Runnenberg's spectral sector for finite conservative generators, presented as Theorem 9 in Davies. A Perron similarity reduces an irreducible block of a killed generator to this setting. O’Cinneide uses invariant polytopes and spectral poles to bound the order of continuous phase-type representations. His fixed-order weak closure theorem is the compactness ingredient in the finite-statistics proof. This project uses these results to infer state count from the visible poles of a marked and binned record, including aliasing and the integration within each bin. [Davies 2010](https://doi.org/10.1214/EJP.v15-733) · [O’Cinneide 1991](https://doi.org/10.2307/1427620) · [O’Cinneide 1993](https://doi.org/10.1080/15326349308807279).
 
 Bounded coherence for classical stochastic oscillators and the significance of biased cycles have been studied in biochemical networks. Those results connect eigenvalues, network topology and driving affinity. This project counts the hidden states of any autonomous simulator compatible with detector statistics. The binning-dependent count and the holding-rate bound do not require a choice of network geometry or thermodynamic affinity. [Barato and Seifert 2017](https://doi.org/10.1103/PhysRevE.95.062409).
+
+## Inverse counting statistics
+
+[Bruderer et al. (2014), §3.3](https://doi.org/10.1088/1367-2630/16/3/033030) use the characteristic polynomial of a tilted generator to infer dimension bounds and test models using cumulants of monitored transitions. [Stegmann and König (2017), §§3–5](https://doi.org/10.1088/1367-2630/aa5a70) develop inverse counting with generalized factorial cumulants. Their factorization examples explain why a counting statistic can leave hidden modes undetermined. These works motivate asking which polynomial factor the observations actually force.
+
+The [clock-window result](../science/clock-windows.md) uses a particular real branch of a two-sign count statistic. One primitive cubic factor suffices. Although its degree stays fixed, the location of its roots requires arbitrarily many classical states as the ratio of frequency to dephasing grows. The proof allows extra invisible factors, multiple marked transitions and an arbitrary nonrenewal classical source. The matching cycle determines the exact cost. The [finite version](../science/clock-tests.md) uses bounded means at finitely many clock boundaries and counting weights. It uses fixed-order phase-type closure at each weight and a common normalized rational transform to keep the weights linked when rates diverge.
 
 ## Quantum and classical memory for a stochastic record
 

@@ -1,17 +1,17 @@
 # Waiting-time aliasing in 30 milestones
 
-The first 12 milestones build the physical and statistical model, from a single click to a complete autonomous simulation task. The remaining 18 follow the measured oscillation into the state lower bound, the matching construction and the finite-data tests. This allocation gives separate room to the pole argument and the cycle that attains it, then joins them through a single detector-resolution experiment.
+The first 12 milestones build the physical source and the two observation rules. M13–M23 develop the elapsed-gap theorem and its matching cycle. M24–M30 compare the two detectors, recover the physical frequency from count data and turn the state bound into a finite test.
 
-Read Bo Henry Lindqvist’s [phase-type bridge](PHASE_TYPE_BRIDGE.md) alongside the classical probability milestones. The [model](../science/model.md), [state-count theorem](../science/exact-state-count.md) and [finite-data analysis](../science/finite-data.md) give the full derivations.
+Use the [bridge to Bo Henry Lindqvist’s review](PHASE_TYPE_BRIDGE.md) alongside the classical probability milestones. The [model](../science/model.md), [state-count theorem](../science/exact-state-count.md) and [clock theorem](../science/clock-windows.md) connect to separate finite tests for [gaps](../science/finite-data.md) and [counts](../science/clock-tests.md).
 
 ## Background and preliminaries
 
 ### M01 The record of one click
 
 **Central question.** What does the observer actually record?  
-**Understanding target.** Identify the elapsed time since the preceding click and the binary mark at the current click. Identify which part of the process the observer never sees.  
+**Understanding target.** Describe one time-stamped, signed click. Explain what is kept when the timer restarts on every click and what is kept when two counters are read on a fixed clock.\
 **Prerequisites.** None.  
-**Conceptual connection.** A mark describes the current exit. The time describes the path leading to it, even though that path is hidden.  
+**Conceptual connection.** A physical click contributes a labelled gap to one record and a unit increment to a sign counter in the other.\
 **Sources.** [Physical experiment](../science/model.md) · [Bridge](PHASE_TYPE_BRIDGE.md#read-the-time-and-label-together)
 
 ### M02 Exponential waits and unmarked clicks
@@ -27,7 +27,7 @@ Read Bo Henry Lindqvist’s [phase-type bridge](PHASE_TYPE_BRIDGE.md) alongside 
 **Central question.** How can the marks vary while all clicks reset the same state?  
 **Understanding target.** Explain how $`L_\pm=\sqrt{k}|+\rangle\langle\pm|`$ extracts the transverse sign and prepares $`|+\rangle`$ in either branch.  
 **Prerequisites.** M01, M02.  
-**Conceptual connection.** The fixed state after each click makes successive time–mark pairs independent and identically distributed.  
+**Conceptual connection.** The fixed state after each click makes successive time–mark pairs independent and identically distributed. A clock boundary alone gives no fresh preparation.\
 **Sources.** [Monitored qubit](../science/model.md)
 
 ### M04 Precession and decay
@@ -43,7 +43,7 @@ Read Bo Henry Lindqvist’s [phase-type bridge](PHASE_TYPE_BRIDGE.md) alongside 
 **Central question.** What changes when the detector keeps only an elapsed-time bin?  
 **Understanding target.** Compute a bin probability by integrating the joint density over $`[j\Delta,(j+1)\Delta)`$. Distinguish this operation from evaluating the density at the bin’s left edge and from subtracting rounded absolute timestamps.  
 **Prerequisites.** M01, M02, M04.  
-**Conceptual connection.** A bin changes both the visible phase increment and the measured amplitude of an oscillation.  
+**Conceptual connection.** Two consecutive gaps shorter than one clock window may sum to more than its width. Thus two zero gap bins do not determine the first window’s counts.\
 **Sources.** [Detector convention](../science/model.md) · [Within-bin integration](PHASE_TYPE_BRIDGE.md#follow-the-calculation-through-one-bin)
 
 ### M06 Internal states and transition rates
@@ -67,7 +67,7 @@ Read Bo Henry Lindqvist’s [phase-type bridge](PHASE_TYPE_BRIDGE.md) alongside 
 **Central question.** How does a classical model assign the mark at a click?  
 **Understanding target.** Use nonnegative exit columns $`r_+,r_-`$ and the identity $`r_++r_-=-Q\mathbf1`$. Recover a marked density by multiplying the surviving row by its matching exit column.  
 **Prerequisites.** M01, M07.  
-**Conceptual connection.** Different partitions of the same total exit rate preserve the unmarked law and alter the marked law.  
+**Conceptual connection.** Row sums specify the two sign rates. To propagate through a marked click, also specify the destination-state probabilities.\
 **Sources.** Lindqvist §3.1 and equations (16)–(17) in [the bridge](PHASE_TYPE_BRIDGE.md#read-the-time-and-label-together) · [Marked classical rates](../science/model.md)
 
 ### M09 The sampled survival matrix
@@ -75,7 +75,7 @@ Read Bo Henry Lindqvist’s [phase-type bridge](PHASE_TYPE_BRIDGE.md) alongside 
 **Central question.** How can every time bin use the same propagation rule?  
 **Understanding target.** Derive $`\alpha P^j v_\sigma`$ from the semigroup property with $`P=e^{Q\Delta}`$ and the mark exit column integrated over one bin.  
 **Prerequisites.** M05, M07, M08.  
-**Conceptual connection.** The observer sees a discrete sequence whose propagator must come from continuous-time evolution. This property will restrict the allowed sequence.  
+**Conceptual connection.** The observed gap sequence uses the silent propagator. For a clock window with intervening clicks the propagator must also account for accepted transitions.\
 **Sources.** [Within-bin calculation](PHASE_TYPE_BRIDGE.md#follow-the-calculation-through-one-bin) · [Classical model](../science/model.md)
 
 ### M10 Scalar sequences and matrix modes
@@ -91,13 +91,13 @@ Read Bo Henry Lindqvist’s [phase-type bridge](PHASE_TYPE_BRIDGE.md) alongside 
 **Central question.** Which continuous-time eigenvalues produce the same discrete eigenvalue?  
 **Understanding target.** Use the exponential map to recover decay from modulus, while frequency is fixed up to an integer multiple of $`2\pi/\Delta`$. Find the smallest magnitude compatible frequency.  
 **Prerequisites.** M04, M05, M09, M10.  
-**Conceptual connection.** The detector’s bin width changes the least frequency any hidden continuous-time mechanism must realize.  
+**Conceptual connection.** For one sampled mode the clock width changes the smallest compatible frequency. A family of weighted counts can impose additional constraints.\
 **Sources.** [Aliased spectral modes](../science/exact-state-count.md)
 
 ### M12 The autonomous simulation question
 
 **Central question.** What conditions must a simulator satisfy to match the experiment?  
-**Understanding target.** State the target joint law, the absence of external elapsed-time access for the simulator and the hidden state count being minimized. Explain why one-interval agreement is necessary and a common reset makes agreement sufficient for the entire renewal record.  
+**Understanding target.** State each target record and the hidden state count to minimize. Explain why agreement on one gap and a common reset suffice for the renewal record. Identify what remains hidden at a fixed clock boundary.\
 **Prerequisites.** M01–M11.  
 **Conceptual connection.** This joins reset dynamics, detector postprocessing and the admissible simulator class into one operational problem.  
 **Sources.** [Full model](../science/model.md) · [Exact state frontier](../science/exact-state-count.md)
@@ -141,7 +141,7 @@ Read Bo Henry Lindqvist’s [phase-type bridge](PHASE_TYPE_BRIDGE.md) alongside 
 **Central question.** How many classical states are required for the visible mode?  
 **Understanding target.** Apply the finite-state continuous-time sector bound to relate frequency, residual damping and block size. Use the least-magnitude alias to obtain the lower bound on the whole simulator.  
 **Prerequisites.** M11, M13–M16.  
-**Conceptual connection.** The same detector record supplies both the oscillatory spectral mode and the survival constraint needed to place it in the sector.  
+**Conceptual connection.** For gaps the signed histogram supplies the oscillatory mode while the unsigned survival bounds the leading decay. For clock counts a joint polynomial will supply both.\
 **Sources.** [Converse theorem](../science/exact-state-count.md) · [Spectral attribution](../references/RELATED_WORK.md)
 
 ### M18 A cycle realizes the required mode
@@ -165,7 +165,7 @@ Read Bo Henry Lindqvist’s [phase-type bridge](PHASE_TYPE_BRIDGE.md) alongside 
 **Central question.** How does the cycle reproduce more than a single scalar statistic?  
 **Understanding target.** Join the signed-bin match to the total Poisson mass, recover both mark laws, and use the same reset after every click to match the entire sequence.  
 **Prerequisites.** M02, M08, M12, M18, M19.  
-**Conceptual connection.** The number of cycle sites is simultaneously sufficient by construction and necessary by the sector bound.  
+**Conceptual connection.** Using the physical frequency with mark correction one matches the entire time-stamped process. This also gives an upper bound for any passive grouping of its clicks.\
 **Sources.** [Attainment proof](../science/exact-state-count.md)
 
 ### M21 State counts at zero aliased frequency
@@ -181,7 +181,7 @@ Read Bo Henry Lindqvist’s [phase-type bridge](PHASE_TYPE_BRIDGE.md) alongside 
 **Central question.** Can a finite autonomous continuous-time model sustain undamped oscillation relative to survival?  
 **Understanding target.** Use the survival bound and sector inequality to show that no finite autonomous continuous-time model works at $`\delta=0`$ and nonzero alias. Compare with the zero-alias case in M21.  
 **Prerequisites.** M14, M15, M17, M21.  
-**Conceptual connection.** The exponential lifetime remains finite and uninformative about this state cost. The undamped phase relative to that lifetime is decisive.  
+**Conceptual connection.** A full-period elapsed bin can hide the undamped phase completely. Later compare this one-state limit with the clock-count obstruction.\
 **Sources.** [Zero-dephasing cases](../science/exact-state-count.md)
 
 ### M23 What an external bin clock buys
@@ -194,56 +194,56 @@ Read Bo Henry Lindqvist’s [phase-type bridge](PHASE_TYPE_BRIDGE.md) alongside 
 
 ### M24 The same qubit at two resolutions
 
-**Central question.** Why do two choices of bin width give a 20-to-2 contrast?  
-**Understanding target.** Hold $`k=\delta=1/2`$ and $`\omega=\pi`$ fixed. Compute the alias for $`\Delta=1`$ and for $`\Delta=2`$, and apply the correct state-count formula to each.  
-**Prerequisites.** M17, M20–M23.  
-**Conceptual connection.** Both records come from the same physical dynamics. The different classical state requirements follow solely from the observation model.  
-**Sources.** [Worked resolution example](../science/exact-state-count.md) · [Numerical replication](../verification/README.md)
+**Central question.** Why do elapsed bins give a 20-to-2 contrast?\
+**Understanding target.** With $`k=\delta=1/2`$ and $`\omega=\pi`$, compute the aliases for widths one and two. At width two, condition on a single Poisson event in a fixed window to predict its sign. Compare with the two-state elapsed model.\
+**Prerequisites.** M05, M17, M20–M23.\
+**Conceptual connection.** The one-event calculation rejects one specific simulator for the clock task. A general exclusion needs to cover every hidden generator.\
+**Sources.** [Gap example](../science/exact-state-count.md) · [Clock example](../science/clock-windows.md#a-check-using-one-click) · [Reproduction](../verification/README.md)
 
-### M25 A two-state exclusion from three bins
+### M25 What three elapsed bins certify
 
-**Central question.** Can a measured alternation certify extra states without fitting rates?  
-**Understanding target.** Derive the second-order recurrence for a two-state continuous-time simulator. Show why the first two signs, positive then negative, force a nonpositive third entry. Connect the target’s third magnitude to an explicit error margin.  
-**Prerequisites.** M10, M14, M23, M24.  
-**Conceptual connection.** Exact exclusion from the full law becomes a finite-data statement about three observable means.  
-**Sources.** [Three-bin witness](../science/finite-data.md)
+**Central question.** Can measured signs exclude a whole state budget?\
+**Understanding target.** Derive the second-order recurrence of a two-state continuous-time source. Show that positive then negative forces the third signed mass to be nonpositive. Compute the margin at width one and identify how mark flips and missed detections enter the error analysis.\
+**Prerequisites.** M03, M10, M14, M23, M24.\
+**Conceptual connection.** A fixed sign pattern gives an explicit margin. Larger state budgets may require a general argument about closure of phase-type laws.\
+**Sources.** [Three-bin witness](../science/finite-data.md#three-bins-exclude-two-autonomous-states) · [Detector errors](../science/finite-data.md#detector-errors-and-the-scope-of-the-test)
 
-### M26 A positive finite-bin gap at larger budgets
+### M26 A pass flag from two counters
 
-**Central question.** Can an undersized simulator approach the target arbitrarily closely on every useful bin?  
-**Understanding target.** Follow the reduction to absorption conditional on a chosen mark. Explain how a finite window of $`n+3`$ bins controls recurrence matching and how fixed-order weak closure turns a hypothetical convergent sequence into a prohibited realization.  
-**Prerequisites.** M08, M10, M15, M17, M25.  
-**Conceptual connection.** Exact state exclusion remains informative for finite-resolution statistics, even when the classical rates are unbounded. The argument gives a positive gap without a practical high-order margin.  
-**Sources.** [Fixed-order robustness](../science/finite-data.md) · [Phase-type closure attribution](../references/RELATED_WORK.md)
+**Central question.** How can the observer study survival without recording times?\
+**Understanding target.** Reject on a minus and accept each plus independently with probability $`z`$. Condition on the counts to recover the pass probability. Explain why a passing click still resets the qubit and why the classical transient matrix is $`Q+zR_+`$.\
+**Prerequisites.** M03, M07–M09, M12, M24.\
+**Conceptual connection.** The relevant absorption time is the first rejection. A matrix of marked transitions preserves the destination information needed to follow the run after each accepted click.\
+**Sources.** [Absorption bridge](PHASE_TYPE_BRIDGE.md#turn-window-counts-into-an-absorption-time) · [Counting statistic](../science/clock-windows.md#the-observable-that-resolves-the-frequency)
 
-### M27 Certifying a histogram gap
+### M27 A family of real decay rates
 
-**Central question.** How can the positive gap from M26 be converted into a sample bound?  
-**Understanding target.** Explain why allowing arbitrary substochastic substeps gives progressively tighter finite relaxations. Relate a certified positive distance in any of these relaxations to the number of events needed to resolve the gap.  
-**Prerequisites.** M03, M25, M26.  
-**Conceptual connection.** Replacing refined substeps by exponential holding times connects the relaxed models back to autonomous generators. Exact state count, the number of bins and the number of recorded clicks are distinct resources.  
-**Sources.** [Substep certificate and statistical test](../science/finite-data.md#a-terminating-certificate-from-substochastic-roots)
+**Central question.** Which feature of the qubit can a coarse clock recover without phase ambiguity?\
+**Understanding target.** Condition on the first click and keep the passing plus branch to derive the renewal transform. Track the three denominator roots as the weight leaves zero. Derive the real-root and conjugate-pair slopes, and check why the real root leads even at zero dephasing.\
+**Prerequisites.** M02–M04, M10, M15, M26.\
+**Conceptual connection.** The logarithmic decay rate on the grid fixes a genuine real eigenvalue of every classical realization. A positive Perron contribution survives any degeneracy among reachable blocks.\
+**Sources.** [Renewal transform and roots](../science/clock-windows.md#the-observable-that-resolves-the-frequency) · [Perron argument](../science/clock-windows.md#how-one-real-pole-forces-the-other-roots)
 
-### M28 Compare the predictions that can be checked
+### M28 The polynomial that restores the frequency
 
-**Central question.** Which parts of the result can be reproduced with direct numerical checks?  
-**Understanding target.** Compare analytically integrated qubit masses and propagated classical masses. Include half-period, full-period and nonprincipal-frequency cases when exercising the formula. Use the sister verifier to reproduce the two-state and four-state fluorescence models at full-period binning.\
-**Prerequisites.** M13, M19–M25.  
-**Conceptual connection.** Numerical agreement checks a construction and its parameter conventions. The lower bound relies on the proof quantifying over hidden generators.  
-**Sources.** [Verification commands](../verification/README.md) · [Theorem](../science/exact-state-count.md) · [Full-period fluorescence examples](https://github.com/GoGoKo699/Quantum-Fluorescence-Markov-Cost/blob/main/verification/verify_full_period.py)
+**Central question.** Why must a simulator carry the original oscillation even at full periods?\
+**Understanding target.** Substitute $`z=D/U`$ into the classical characteristic polynomial. Use coprimality to force the common factor. At zero weight recover the physical pair and bound every relevant silent block by continuity from positive weights. Apply the sector and the unbinned cycle.\
+**Prerequisites.** M11, M15–M20, M22, M27.\
+**Conceptual connection.** The degree of a polynomial counts modes. The geometry of its roots can force many more states in a positive realization.\
+**Sources.** [Common factor and sector](../science/clock-windows.md#how-one-real-pole-forces-the-other-roots) · [Counting literature](../references/RELATED_WORK.md#inverse-counting-statistics)
 
-### M29 Read the scope of the experiment
+### M29 Finite evidence at unbounded rates
 
-**Central question.** Which changes to the detector and simulator could change the inference?  
-**Understanding target.** Explain why a symmetric mark flip attenuates contrast, why a missed click can still reset the qubit, and how bounded timing error moves mass across bin edges. Distinguish the resulting perturbation estimates from assumptions used in the exact full-law count.  
-**Prerequisites.** M03, M05, M12, M24–M27.  
-**Conceptual connection.** The binned record can support a model-class statement once the relevant observation and autonomy assumptions have been fixed.  
-**Sources.** [Model boundaries](../science/model.md) · [Detector-error analysis](../science/finite-data.md#detector-errors-and-the-scope-of-the-test)
+**Central question.** Could a sequence of faster and faster models evade a finite clock test?\
+**Understanding target.** Use the initial survival one and $`n+2`$ positive boundaries to extend agreement by recurrence. Explain the role of fixed-order weak closure at each weight. Trace how normalized transform coefficients keep the weights linked and why $`3n+1`$ settings prevent cancellation of every upper root.\
+**Prerequisites.** M07, M10, M15, M25–M28.\
+**Conceptual connection.** Compactness of sampled kernels alone can lose continuous-time constraints. The phase-type limits retain them, while the shared numerator and denominator prevent independent fits across settings.\
+**Sources.** [Elapsed-gap closure](../science/finite-data.md#a-positive-finite-bin-separation-at-every-subthreshold-budget) · [Clock-count closure](../science/clock-tests.md#from-approximate-grid-data-to-limiting-survival-laws) · [Cancellation test](../science/clock-tests.md#excluding-cancellations-at-the-complex-roots)
 
-### M30 The complete state-count argument
+### M30 From an exact count to a detector test
 
-**Central question.** How can the same autonomous qubit certify different classical state counts?  
-**Understanding target.** Explain the progression from the marked waiting law to the necessary sampled eigenvalue, the sector lower bound, the matching cycle, and the finite-resolution witness. State what the discrete comparison reveals about access to an external clock.  
+**Central question.** What would a finite collection of runs establish about memory?\
+**Understanding target.** Compare the elapsed-gap substep certificate with the clock test based on Erlang observation times. Derive the uniform timing bound, then turn a certified probability margin into a repeated-preparation guarantee. Explain why a frequency gap is insufficient as a sample-size estimate.\
 **Prerequisites.** M12, M17, M20–M29.  
-**Conceptual connection.** Observable mark–time correlations, detector resolution and simulator autonomy jointly determine the exact state threshold. Experimental certification also depends on the distance from the undersized model class.  
-**Sources.** [Model](../science/model.md) · [State frontier](../science/exact-state-count.md) · [Finite-data witness](../science/finite-data.md) · [Prior work](../references/RELATED_WORK.md)
+**Conceptual connection.** At width two the same qubit needs two states for gap bins and twenty for window counts. Certifying either claim requires the specified detector, autonomy assumptions and enough data to resolve a probability difference.\
+**Sources.** [Gap certificate](../science/finite-data.md#a-terminating-certificate-from-substochastic-roots) · [Clock certificate](../science/clock-tests.md#certifying-a-margin-and-testing-the-source) · [Numerical scope](../verification/README.md) · [Attribution](../references/RELATED_WORK.md)
